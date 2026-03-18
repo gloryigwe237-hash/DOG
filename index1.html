@@ -1,0 +1,1363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JB EXQUISITE Luxury Fragrances</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#050505",
+              secondary: "#0f0f0f",
+              gold: "#C9A962",
+              cream: "#F5F0E8",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #050505;
+        color: #f5f5f4;
+        overflow-x: hidden;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #050505;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, #c9a962, #9a3b3b);
+        border-radius: 3px;
+      }
+
+      /* Preloader */
+      #preloader {
+        position: fixed;
+        inset: 0;
+        background: #050505;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition:
+          opacity 0.8s ease,
+          visibility 0.8s ease;
+      }
+
+      #preloader.fade-out {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      #preloader-bar {
+        width: 200px;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 1px;
+        overflow: hidden;
+        margin-top: 20px;
+      }
+
+      #preloader-progress {
+        height: 100%;
+        background: linear-gradient(to right, #c9a962, #9a3b3b);
+        width: 0%;
+        transition: width 0.3s ease;
+      }
+
+      .loader-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        letter-spacing: 0.3em;
+        color: #c9a962;
+      }
+
+      /* Noise Texture */
+      .noise-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9000;
+        pointer-events: none;
+        opacity: 0.04;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
+      }
+
+      /* Custom Cursor */
+      #cursor {
+        width: 20px;
+        height: 20px;
+        border: 1px solid rgba(201, 169, 98, 0.5);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+        mix-blend-mode: difference;
+        transition:
+          width 0.3s,
+          height 0.3s,
+          background-color 0.3s,
+          transform 0.1s;
+      }
+
+      #cursor.hover {
+        width: 50px;
+        height: 50px;
+        background: rgba(201, 169, 98, 0.1);
+        border-color: #c9a962;
+      }
+
+      /* Reveal Animations */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .reveal-left {
+        opacity: 0;
+        transform: translateX(-50px);
+        transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal-left.active {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .reveal-right {
+        opacity: 0;
+        transform: translateX(50px);
+        transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal-right.active {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      /* Navigation */
+      .nav-link {
+        position: relative;
+        color: #d4d4d4;
+        transition: color 0.3s ease;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: linear-gradient(to right, #c9a962, #9a3b3b);
+        transition: width 0.4s ease;
+      }
+
+      .nav-link:hover {
+        color: #f5f5f4;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      /* Hero */
+      .hero-gradient {
+        background: linear-gradient(
+          to bottom,
+          rgba(5, 5, 5, 0.3),
+          rgba(5, 5, 5, 0.95)
+        );
+      }
+
+      .hero-title {
+        font-size: clamp(3rem, 10vw, 8rem);
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+
+      .glow-text {
+        text-shadow: 0 0 40px rgba(201, 169, 98, 0.3);
+      }
+
+      /* Split Layout */
+      .split-section {
+        display: grid;
+        grid-template-columns: 1fr;
+        min-height: 100vh;
+      }
+
+      @media (min-width: 1024px) {
+        .split-section {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      /* Product Card */
+      .product-card {
+        transition:
+          transform 0.5s ease,
+          box-shadow 0.5s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(201, 169, 98, 0.1);
+      }
+
+      .product-image {
+        transition: transform 0.7s ease;
+      }
+
+      .product-card:hover .product-image {
+        transform: scale(1.05);
+      }
+
+      /* Ingredient Card */
+      .ingredient-card {
+        transition: all 0.5s ease;
+      }
+
+      .ingredient-card:hover {
+        border-color: rgba(201, 169, 98, 0.3);
+      }
+
+      /* Button Styles */
+      .btn-primary {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right, #c9a962, #9a3b3b);
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+      }
+
+      .btn-primary:hover::before {
+        transform: translateY(0);
+      }
+
+      .btn-primary span {
+        position: relative;
+        z-index: 1;
+      }
+
+      .btn-outline {
+        border: 1px solid rgba(201, 169, 98, 0.5);
+        transition: all 0.3s ease;
+      }
+
+      .btn-outline:hover {
+        background: rgba(201, 169, 98, 0.1);
+        border-color: #c9a962;
+      }
+
+      /* Menu Overlay */
+      #menu-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 5, 5, 0.95);
+        backdrop-filter: blur(20px);
+        z-index: 100;
+        transform: translateY(-100%);
+        transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      #menu-overlay.open {
+        transform: translateY(0);
+      }
+
+      .menu-link {
+        font-size: clamp(2rem, 5vw, 4rem);
+        color: #d4d4d4;
+        transition: all 0.3s ease;
+      }
+
+      .menu-link:hover {
+        color: #c9a962;
+        transform: translateX(20px);
+      }
+
+      /* Parallax */
+      .parallax-bg {
+        transform: translateY(0) scale(1.1);
+        transform-origin: center 30%;
+        transition: transform 0.1s linear;
+      }
+
+      /* Marquee */
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .marquee-track {
+        animation: marquee 30s linear infinite;
+      }
+
+      /* Float Animation */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      .float-animation {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      /* Shimmer Effect */
+      @keyframes shimmer {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      .shimmer-effect {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .shimmer-effect::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to right,
+          transparent,
+          rgba(201, 169, 98, 0.2),
+          transparent
+        );
+        transform: translateX(-100%);
+      }
+
+      .shimmer-effect:hover::after {
+        animation: shimmer 1s ease;
+      }
+
+      /* Gold Gradient Text */
+      .gold-text {
+        background: linear-gradient(135deg, #c9a962, #f5deb3, #c9a962);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Preloader -->
+    <div id="preloader">
+      <div class="loader-logo">JB EXQUISITE</div>
+      <div id="preloader-bar">
+        <div id="preloader-progress"></div>
+      </div>
+    </div>
+
+    <!-- Noise Overlay -->
+    <div class="noise-overlay"></div>
+
+    <!-- Custom Cursor -->
+    <div id="cursor"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-6 md:px-12">
+      <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <a
+          href="#"
+          class="font-serif text-xl md:text-2xl tracking-[0.2em] text-gold"
+          >JB EXQUISITE</a
+        >
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex items-center gap-8">
+          <a
+            href="#collections"
+            class="nav-link text-xs uppercase tracking-[0.2em] font-light"
+            >Collections</a
+          >
+          <a
+            href="#story"
+            class="nav-link text-xs uppercase tracking-[0.2em] font-light"
+            >Our Story</a
+          >
+          <a
+            href="#ingredients"
+            class="nav-link text-xs uppercase tracking-[0.2em] font-light"
+            >Ingredients</a
+          >
+          <a
+            href="zzz.html"
+            class="nav-link text-xs uppercase tracking-[0.2em] font-light"
+            >Contact</a
+          >
+        </div>
+
+        <!-- Menu Button -->
+        <button id="menu-btn" class="flex flex-col gap-1.5 cursor-pointer">
+          <span
+            class="w-6 h-px bg-cream transition-all duration-300"
+            id="menu-line-1"
+          ></span>
+          <span
+            class="w-6 h-px bg-cream transition-all duration-300"
+            id="menu-line-2"
+          ></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menu Overlay -->
+    <div id="menu-overlay">
+      <div class="h-full flex flex-col justify-center px-6 md:px-12">
+        <div class="max-w-7xl mx-auto w-full">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div class="space-y-6">
+              <a href="#" class="menu-link font-serif block">Home</a>
+              <a href="#collections" class="menu-link font-serif block"
+                >Collections</a
+              >
+              <a href="#story" class="menu-link font-serif block">Our Story</a>
+              <a href="#ingredients" class="menu-link font-serif block"
+                >Ingredients</a
+              >
+              <a href="zzz.html" class="menu-link font-serif block">Contact</a>
+            </div>
+            <div class="hidden md:flex flex-col justify-center">
+              <p class="text-neutral-400 font-light leading-relaxed">
+                Discover the essence of luxury with our exquisite collection of
+                handcrafted fragrances. Each scent tells a story of elegance and
+                sophistication.
+              </p>
+              <div class="mt-8 flex gap-4">
+                <a
+                  href="#"
+                  class="text-gold hover:text-white transition-colors"
+                >
+                  <span
+                    class="iconify"
+                    data-icon="lucide:instagram"
+                    data-width="20"
+                  ></span>
+                </a>
+                <a
+                  href="#"
+                  class="text-gold hover:text-white transition-colors"
+                >
+                  <span
+                    class="iconify"
+                    data-icon="lucide:facebook"
+                    data-width="20"
+                  ></span>
+                </a>
+                <a
+                  href="#"
+                  class="text-gold hover:text-white transition-colors"
+                >
+                  <span
+                    class="iconify"
+                    data-icon="lucide:twitter"
+                    data-width="20"
+                  ></span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative h-screen overflow-hidden">
+      <div class="absolute inset-0">
+        <img
+          src="https://picsum.photos/seed/royalperfume/1920/1080"
+          alt="Luxury Perfume"
+          class="parallax-bg w-full h-full object-cover opacity-60"
+        />
+        <div class="hero-gradient absolute inset-0"></div>
+      </div>
+
+      <div
+        class="relative h-full flex flex-col justify-end pb-20 md:pb-32 px-6 md:px-12"
+      >
+        <div class="max-w-7xl mx-auto w-full">
+          <div class="mb-8 reveal" style="transition-delay: 0.2s">
+            <span
+              class="text-gold text-xs uppercase tracking-[0.3em] font-light"
+              >Luxury Fragrances Since 2024</span
+            >
+          </div>
+          <h1
+            class="hero-title font-serif text-white glow-text reveal"
+            style="transition-delay: 0.4s"
+          >
+            The Art of<br />
+            <span class="gold-text">Timeless</span> Elegance
+          </h1>
+          <div
+            class="mt-8 flex flex-col md:flex-row gap-6 items-start md:items-center reveal"
+            style="transition-delay: 0.6s"
+          >
+            <a
+              href="#collections"
+              class="btn-primary bg-gold text-primary px-8 py-4 text-xs uppercase tracking-[0.2em] font-medium"
+            >
+              <span>Explore Collection</span>
+            </a>
+            <a
+              href="#story"
+              class="btn-outline px-8 py-4 text-xs uppercase tracking-[0.2em] font-light text-cream"
+            >
+              Our Heritage
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 reveal"
+        style="transition-delay: 1s"
+      >
+        <span class="text-neutral-500 text-xs uppercase tracking-widest"
+          >Scroll</span
+        >
+        <div class="w-px h-12 bg-gradient-to-b from-gold to-transparent"></div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <section class="py-8 border-y border-white/5 overflow-hidden bg-secondary">
+      <div class="marquee-track flex gap-12 whitespace-nowrap">
+        <span class="text-neutral-600 text-sm uppercase tracking-[0.3em]"
+          >Oud Collection</span
+        >
+        <span class="text-gold">✦</span>
+        <span class="text-neutral-600 text-sm uppercase tracking-[0.3em]"
+          >Royal Essence</span
+        >
+        <span class="text-gold">✦</span>
+        <span class="text-neutral-600 text-sm uppercase tracking-[0.3em]"
+          >French Perfumery</span
+        >
+        <span class="text-gold">✦</span>
+        <span class="text-neutral-600 text-sm uppercase tracking-[0.3em]"
+          >Artisan Crafted</span
+        >
+        <span class="text-gold">✦</span>
+        <span class="text-neutral-600 text-sm uppercase tracking-[0.3em]"
+          >Oud Collection</span
+        >
+        <span class="text-gold">✦</span>
+        <span class="text-neutral-600 text-sm uppercase tracking-[0.3em]"
+          >Royal Essence</span
+        >
+        <span class="text-gold">✦</span>
+        <span class="text-neutral-600 text-sm uppercase tracking-[0.3em]"
+          >French Perfumery</span
+        >
+        <span class="text-gold">✦</span>
+        <span class="text-neutral-600 text-sm uppercase tracking-[0.3em]"
+          >Artisan Crafted</span
+        >
+        <span class="text-gold">✦</span>
+      </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section id="collections" class="py-24 md:py-32 px-6 md:px-12">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 mb-16">
+          <div class="md:col-span-5">
+            <span
+              class="text-gold text-xs uppercase tracking-[0.3em] font-light reveal"
+              >Our Signature</span
+            >
+            <h2
+              class="font-serif text-4xl md:text-6xl text-white mt-4 reveal"
+              style="transition-delay: 0.1s"
+            >
+              Collections
+            </h2>
+          </div>
+          <div class="md:col-span-7 flex items-end">
+            <p
+              class="text-neutral-400 font-light leading-relaxed max-w-lg reveal"
+              style="transition-delay: 0.2s"
+            >
+              Each fragrance in our collection is a masterpiece, crafted with
+              the finest ingredients sourced from around the world. Discover
+              scents that define luxury.
+            </p>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Product 1 -->
+          <div class="product-card reveal" style="transition-delay: 0.1s">
+            <div class="relative overflow-hidden bg-secondary aspect-[3/4]">
+              <img
+                src="Royal Oud.jpg"
+                alt="Royal Oud"
+                class="product-image w-full h-full object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"
+              ></div>
+              <div class="absolute bottom-0 left-0 right-0 p-6">
+                <span class="text-gold text-xs uppercase tracking-widest"
+                  >Best Seller</span
+                >
+                <h3 class="font-serif text-2xl text-white mt-2">Royal Oud</h3>
+                <p class="text-neutral-400 text-sm mt-2 font-light">
+                  Woody • Spicy • Luxurious
+                </p>
+                <p class="text-gold mt-4 font-light">#40,000</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div class="product-card reveal" style="transition-delay: 0.2s">
+            <div class="relative overflow-hidden bg-secondary aspect-[3/4]">
+              <img
+                src="Disponível.jpg"
+                alt="Velvet Rose"
+                class="product-image w-full h-full object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"
+              ></div>
+              <div class="absolute bottom-0 left-0 right-0 p-6">
+                <span class="text-gold text-xs uppercase tracking-widest"
+                  >New Arrival</span
+                >
+                <h3 class="font-serif text-2xl text-white mt-2">Velvet Rose</h3>
+                <p class="text-neutral-400 text-sm mt-2 font-light">
+                  Floral • Romantic • Elegant
+                </p>
+                <p class="text-gold mt-4 font-light">#90,000</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div class="product-card reveal" style="transition-delay: 0.3s">
+            <div class="relative overflow-hidden bg-secondary aspect-[3/4]">
+              <img
+                src="Khamrah.jpg"
+                alt="Midnight Amber"
+                class="product-image w-full h-full object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"
+              ></div>
+              <div class="absolute bottom-0 left-0 right-0 p-6">
+                <span class="text-gold text-xs uppercase tracking-widest"
+                  >Limited Edition</span
+                >
+                <h3 class="font-serif text-2xl text-white mt-2">
+                  Midnight Amber
+                </h3>
+                <p class="text-neutral-400 text-sm mt-2 font-light">
+                  Oriental • Warm • Seductive
+                </p>
+                <p class="text-gold mt-4 font-light">#7,000</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 4 -->
+          <div class="product-card reveal" style="transition-delay: 0.4s">
+            <div class="relative overflow-hidden bg-secondary aspect-[3/4]">
+              <img
+                src="Club.jpg"
+                alt="Golden Musk"
+                class="product-image w-full h-full object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"
+              ></div>
+              <div class="absolute bottom-0 left-0 right-0 p-6">
+                <span class="text-gold text-xs uppercase tracking-widest"
+                  >Exclusive</span
+                >
+                <h3 class="font-serif text-2xl text-white mt-2">Golden Musk</h3>
+                <p class="text-neutral-400 text-sm mt-2 font-light">
+                  Sensual • Rich • Timeless
+                </p>
+                <p class="text-gold mt-4 font-light">#65,000</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 5 -->
+          <div class="product-card reveal" style="transition-delay: 0.5s">
+            <div class="relative overflow-hidden bg-secondary aspect-[3/4]">
+              <img
+                src="wood.jpg"
+                alt="Imperial Sandalwood"
+                class="product-image w-full h-full object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"
+              ></div>
+              <div class="absolute bottom-0 left-0 right-0 p-6">
+                <span class="text-gold text-xs uppercase tracking-widest"
+                  >Classic</span
+                >
+                <h3 class="font-serif text-2xl text-white mt-2">
+                  Imperial Sandalwood
+                </h3>
+                <p class="text-neutral-400 text-sm mt-2 font-light">
+                  Creamy • Sophisticated • Bold
+                </p>
+                <p class="text-gold mt-4 font-light">#6,000</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 6 -->
+          <div class="product-card reveal" style="transition-delay: 0.6s">
+            <div class="relative overflow-hidden bg-secondary aspect-[3/4]">
+              <img
+                src="ffff.jpg"
+                alt="Pearl Gardenia"
+                class="product-image w-full h-full object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"
+              ></div>
+              <div class="absolute bottom-0 left-0 right-0 p-6">
+                <span class="text-gold text-xs uppercase tracking-widest"
+                  >Feminine</span
+                >
+                <h3 class="font-serif text-2xl text-white mt-2">
+                  Feminine Spray
+                </h3>
+                <p class="text-neutral-400 text-sm mt-2 font-light">
+                  Fresh • Delicate • Radiant
+                </p>
+                <p class="text-gold mt-4 font-light">#4,000</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story Section - Split Layout -->
+    <section id="story" class="split-section">
+      <div class="relative h-[50vh] lg:h-auto overflow-hidden">
+        <img
+          src="Afnan 9PM.jpg"
+          alt="Our Story"
+          class="w-full h-full object-cover"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-transparent to-primary lg:to-primary/80"
+        ></div>
+      </div>
+      <div
+        class="flex items-center bg-secondary px-6 md:px-12 lg:px-20 py-16 lg:py-0"
+      >
+        <div class="max-w-xl">
+          <span
+            class="text-gold text-xs uppercase tracking-[0.3em] font-light reveal-right"
+            >Since 2024</span
+          >
+          <h2
+            class="font-serif text-4xl md:text-5xl text-white mt-4 reveal-right"
+            style="transition-delay: 0.1s"
+          >
+            A Legacy of Excellence
+          </h2>
+          <p
+            class="text-neutral-400 font-light leading-relaxed mt-6 reveal-right"
+            style="transition-delay: 0.2s"
+          >
+            JB EXQUISITE is a fragrance brand dedicated to bringing you
+            long-lasting, high-quality perfumes, <br />
+            body mists, and roll-on fragrances that keep you smelling fresh and
+            confident all day.
+          </p>
+          <p
+            class="text-neutral-400 font-light leading-relaxed mt-4 reveal-right"
+            style="transition-delay: 0.3s"
+          >
+            At JB EXQUISITE, we believe that a good fragrance is more than just
+            a scent — it is a way to express your personality and leave a
+            lasting impression wherever you go. Our collections are carefully
+            selected to suit different styles, moods, and occasions. Whether you
+            prefer sweet, fresh, bold, or classic fragrances, JB EXQUISITE has
+            something perfect for you. Our products are designed to give you
+            luxury and quality at an affordable price.
+          </p>
+          <div
+            class="mt-8 grid grid-cols-3 gap-8 reveal-right"
+            style="transition-delay: 0.4s"
+          >
+            <div>
+              <span class="font-serif text-3xl md:text-4xl gold-text"
+                >130+</span
+              >
+              <p class="text-neutral-500 text-xs uppercase tracking-wider mt-2">
+                Years of Heritage
+              </p>
+            </div>
+            <div>
+              <span class="font-serif text-3xl md:text-4xl gold-text">50+</span>
+              <p class="text-neutral-500 text-xs uppercase tracking-wider mt-2">
+                Countries
+              </p>
+            </div>
+            <div>
+              <span class="font-serif text-3xl md:text-4xl gold-text"
+                >200+</span
+              >
+              <p class="text-neutral-500 text-xs uppercase tracking-wider mt-2">
+                Fragrances
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ingredients Section -->
+    <section id="ingredients" class="py-24 md:py-32 px-6 md:px-12 bg-primary">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <span
+            class="text-gold text-xs uppercase tracking-[0.3em] font-light reveal"
+            >Finest Materials</span
+          >
+          <h2
+            class="font-serif text-4xl md:text-6xl text-white mt-4 reveal"
+            style="transition-delay: 0.1s"
+          >
+            Rare Ingredients
+          </h2>
+          <p
+            class="text-neutral-400 font-light leading-relaxed mt-6 max-w-2xl mx-auto reveal"
+            style="transition-delay: 0.2s"
+          >
+            We source only the most precious and rare ingredients from around
+            the world, ensuring each fragrance captures the essence of true
+            luxury.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Ingredient 1 -->
+          <div
+            class="ingredient-card bg-secondary border border-white/5 p-8 text-center reveal"
+            style="transition-delay: 0.1s"
+          >
+            <div
+              class="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-br from-gold/20 to-transparent flex items-center justify-center"
+            >
+              <span
+                class="iconify text-gold"
+                data-icon="lucide:droplets"
+                data-width="28"
+              ></span>
+            </div>
+            <h3 class="font-serif text-xl text-white">Oud Oil</h3>
+            <p class="text-neutral-500 text-sm mt-2 font-light"></p>
+            <p class="text-neutral-400 text-sm mt-4 font-light leading-relaxed">
+              The most precious wood oil, aged for decades to develop its
+              complex aroma.
+            </p>
+          </div>
+
+          <!-- Ingredient 2 -->
+          <div
+            class="ingredient-card bg-secondary border border-white/5 p-8 text-center reveal"
+            style="transition-delay: 0.2s"
+          >
+            <div
+              class="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-br from-rose-500/20 to-transparent flex items-center justify-center"
+            >
+              <span
+                class="iconify text-rose-400"
+                data-icon="lucide:flower-2"
+                data-width="28"
+              ></span>
+            </div>
+            <h3 class="font-serif text-xl text-white">Rose de Mai</h3>
+            <p class="text-neutral-500 text-sm mt-2 font-light"></p>
+            <p class="text-neutral-400 text-sm mt-4 font-light leading-relaxed">
+              Hand-picked at dawn, these roses yield the most exquisite
+              absolute.
+            </p>
+          </div>
+
+          <!-- Ingredient 3 -->
+          <div
+            class="ingredient-card bg-secondary border border-white/5 p-8 text-center reveal"
+            style="transition-delay: 0.3s"
+          >
+            <div
+              class="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-br from-amber-500/20 to-transparent flex items-center justify-center"
+            >
+              <span
+                class="iconify text-amber-400"
+                data-icon="lucide:sparkles"
+                data-width="28"
+              ></span>
+            </div>
+            <h3 class="font-serif text-xl text-white">Ambergris</h3>
+            <p class="text-neutral-500 text-sm mt-2 font-light"></p>
+            <p class="text-neutral-400 text-sm mt-4 font-light leading-relaxed">
+              Nature's rarest gift, adding unparalleled depth and longevity.
+            </p>
+          </div>
+
+          <!-- Ingredient 4 -->
+          <div
+            class="ingredient-card bg-secondary border border-white/5 p-8 text-center reveal"
+            style="transition-delay: 0.4s"
+          >
+            <div
+              class="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-br from-emerald-500/20 to-transparent flex items-center justify-center"
+            >
+              <span
+                class="iconify text-emerald-400"
+                data-icon="lucide:leaf"
+                data-width="28"
+              ></span>
+            </div>
+            <h3 class="font-serif text-xl text-white">Sandalwood</h3>
+            <p class="text-neutral-500 text-sm mt-2 font-light"></p>
+            <p class="text-neutral-400 text-sm mt-4 font-light leading-relaxed">
+              Aged for 60 years, producing the finest sandalwood oil known to
+              perfumery.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="py-24 md:py-40 px-6 md:px-12 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10">
+        <img
+          src="https://picsum.photos/seed/perfumequote/1920/800"
+          alt=""
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <div class="max-w-4xl mx-auto text-center relative">
+        <span
+          class="iconify text-gold/30"
+          data-icon="lucide:quote"
+          data-width="48"
+        ></span>
+        <blockquote
+          class="font-serif text-2xl md:text-4xl text-white mt-8 leading-relaxed italic reveal"
+        >
+          "A fragrance is more than a scent—it's a memory, an emotion, a piece
+          of art that lives on your skin."
+        </blockquote>
+        <p
+          class="text-gold mt-8 text-sm uppercase tracking-[0.2em] reveal"
+          style="transition-delay: 0.1s"
+        >
+          — Jean-Pierre Laurent, Master Perfumer
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 md:py-32 px-6 md:px-12 bg-secondary">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <div>
+            <span
+              class="text-gold text-xs uppercase tracking-[0.3em] font-light reveal"
+              >Get in Touch</span
+            >
+            <h2
+              class="font-serif text-4xl md:text-5xl text-white mt-4 reveal"
+              style="transition-delay: 0.1s"
+            >
+              Experience Luxury
+            </h2>
+            <p
+              class="text-neutral-400 font-light leading-relaxed mt-6 reveal"
+              style="transition-delay: 0.2s"
+            >
+              Visit our cosmetics shop to get fragrance experts and to discover
+              your sinature scent.
+            </p>
+                </textarea>
+              </div>
+              <button
+            
+                type="submit"
+                class="btn-primary w-full bg-gold text-primary py-4 text-xs uppercase tracking-[0.2em] font-medium"
+              >
+        
+              <span>JB EXQUISITE</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 px-6 md:px-12 border-t border-white/5">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+          <div class="md:col-span-4">
+            <a href="#" class="font-serif text-2xl tracking-[0.2em] text-gold"
+              >JB EXQUISITE</a
+            >
+            <p class="text-neutral-500 font-light mt-4 leading-relaxed">
+              Crafting luxury fragrances since 2024`. Experience the art of
+              timeless elegance.
+            </p>
+            <div class="flex gap-4 mt-6">
+              <a
+                href="#"
+                class="w-10 h-10 border border-white/10 flex items-center justify-center hover:border-gold hover:text-gold transition-colors"
+              >
+                <span
+                  class="iconify"
+                  data-icon="lucide:instagram"
+                  data-width="18"
+                ></span>
+              </a>
+              <a
+                href="https://www.facebook.com/share/1LQXmwkhmX/?mibextid=wwXifr"
+                class="w-10 h-10 border border-white/10 flex items-center justify-center hover:border-gold hover:text-gold transition-colors"
+              >
+                <span
+                  class="iconify"
+                  data-icon="lucide:facebook"
+                  data-width="18"
+                ></span>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 border border-white/10 flex items-center justify-center hover:border-gold hover:text-gold transition-colors"
+              >
+                <span
+                  class="iconify"
+                  data-icon="lucide:twitter"
+                  data-width="18"
+                ></span>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 border border-white/10 flex items-center justify-center hover:border-gold hover:text-gold transition-colors"
+              >
+                <span
+                  class="iconify"
+                  data-icon="lucide:youtube"
+                  data-width="18"
+                ></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-2">
+            <h4 class="text-xs uppercase tracking-[0.2em] text-white mb-6">
+              Collections
+            </h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                
+                  class="text-neutral-500 hover:text-gold transition-colors font-light"
+                  >Afnan</a
+                >
+              </li>
+              <li>
+                <a
+                
+                  class="text-neutral-500 hover:text-gold transition-colors font-light"
+                  ></a
+                >
+              </li>
+              <li>
+                <a
+                
+                  class="text-neutral-500 hover:text-gold transition-colors font-light"
+                  >Imperial Sandalwood</a
+                >
+              </li>
+              <li>
+                <a
+              
+                  class="text-neutral-500 hover:text-gold transition-colors font-light"
+                  >Feminine Spray</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-2">
+            <h4 class="text-xs uppercase tracking-[0.2em] text-white mb-6">
+              Company
+            </h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="index1.html#story"
+                  class="text-neutral-500 hover:text-gold transition-colors font-light"
+                  >Our Story</a
+                >
+              </li>
+              <li>
+                <a
+                
+                  class="text-neutral-500 hover:text-gold transition-colors font-light"
+                  >Master Perfumers</a
+                >
+              </li>
+              <li>
+                <a
+                
+                  class="text-neutral-500 hover:text-gold transition-colors font-light"
+                  >Sustainability</a
+                >
+              </li>
+              <li>
+                <a
+                
+                  class="text-neutral-500 hover:text-gold transition-colors font-light"
+                  ></a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-2">
+            <h4 class="text-xs uppercase tracking-[0.2em] text-white mb-6">
+              Support
+            </h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="zzz.html"
+                  class="text-neutral-500 hover:text-gold transition-colors font-light"
+                  >Contact</a
+                >
+              </li>
+              <li>
+                
+                <a
+                  href="Shipping.html"
+                  class="text-neutral-500 hover:text-gold transition-colors font-light"
+                  >Shipping</a
+                >
+              </li>
+              <li>
+                <a
+                  href="Returns.html"
+                  class="text-neutral-500 hover:text-gold transition-colors font-light"
+                  >Returns</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          
+
+        <div
+          class="border-t border-white/5 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+        >
+          <p class="text-neutral-600 text-xs">
+            © 2024 JB EXQUISITE. All rights reserved.
+          </p>
+          
+    </footer>
+
+    <script>
+      // Preloader
+      const preloader = document.getElementById("preloader");
+      const preloaderProgress = document.getElementById("preloader-progress");
+      let progress = 0;
+
+      const progressInterval = setInterval(() => {
+        progress += Math.random() * 30;
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(progressInterval);
+          setTimeout(() => {
+            preloader.classList.add("fade-out");
+          }, 300);
+        }
+        preloaderProgress.style.width = progress + "%";
+      }, 200);
+
+      // Custom Cursor
+      const cursor = document.getElementById("cursor");
+      let mouseX = 0,
+        mouseY = 0;
+      let cursorX = 0,
+        cursorY = 0;
+
+      document.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+
+      function animateCursor() {
+        cursorX += (mouseX - cursorX) * 0.1;
+        cursorY += (mouseY - cursorY) * 0.1;
+        cursor.style.left = cursorX - cursor.offsetWidth / 2 + "px";
+        cursor.style.top = cursorY - cursor.offsetHeight / 2 + "px";
+        requestAnimationFrame(animateCursor);
+      }
+      animateCursor();
+
+      // Cursor hover effect
+      const hoverElements = document.querySelectorAll(
+        "a, button, .product-card, .ingredient-card",
+      );
+      hoverElements.forEach((el) => {
+        el.addEventListener("mouseenter", () => cursor.classList.add("hover"));
+        el.addEventListener("mouseleave", () =>
+          cursor.classList.remove("hover"),
+        );
+      });
+
+      // Menu Toggle
+      const menuBtn = document.getElementById("menu-btn");
+      const menuOverlay = document.getElementById("menu-overlay");
+      const menuLine1 = document.getElementById("menu-line-1");
+      const menuLine2 = document.getElementById("menu-line-2");
+      let menuOpen = false;
+
+      menuBtn.addEventListener("click", () => {
+        menuOpen = !menuOpen;
+        menuOverlay.classList.toggle("open");
+
+        if (menuOpen) {
+          menuLine1.style.transform = "rotate(45deg) translateY(4px)";
+          menuLine2.style.transform = "rotate(-45deg) translateY(-4px)";
+        } else {
+          menuLine1.style.transform = "none";
+          menuLine2.style.transform = "none";
+        }
+      });
+
+      // Close menu on link click
+      document.querySelectorAll(".menu-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          menuOpen = false;
+          menuOverlay.classList.remove("open");
+          menuLine1.style.transform = "none";
+          menuLine2.style.transform = "none";
+        });
+      });
+
+      // Reveal on Scroll
+      const revealElements = document.querySelectorAll(
+        ".reveal, .reveal-left, .reveal-right",
+      );
+
+      function checkReveal() {
+        revealElements.forEach((el) => {
+          const elementTop = el.getBoundingClientRect().top;
+          const windowHeight = window.innerHeight;
+
+          if (elementTop < windowHeight - 100) {
+            el.classList.add("active");
+          }
+        });
+      }
+
+      window.addEventListener("scroll", checkReveal);
+      window.addEventListener("load", checkReveal);
+
+      // Parallax Effect
+      const parallaxBg = document.querySelector(".parallax-bg");
+
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+        if (parallaxBg) {
+          parallaxBg.style.transform = `translateY(${scrollY * 0.4}px) scale(1.1)`;
+        }
+      });
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Form submission (prevent default for demo)
+      document.querySelector("form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert(
+          "Thank you for your inquiry. Our concierge team will contact you shortly.",
+        );
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terms of Service | JB EXQUISITE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#050505",
+              secondary: "#0f0f0f",
+              gold: "#C9A962",
+              cream: "#F5F0E8",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #050505;
+        color: #f5f5f4;
+        overflow-x: hidden;
+      }
+
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #050505;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, #c9a962, #9a3b3b);
+        border-radius: 3px;
+      }
+
+      /* Noise Texture */
+      .noise-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9000;
+        pointer-events: none;
+        opacity: 0.04;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
+      }
+
+      /* Custom Cursor */
+      #cursor {
+        width: 20px;
+        height: 20px;
+        border: 1px solid rgba(201, 169, 98, 0.5);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+        mix-blend-mode: difference;
+        transition:
+          width 0.3s,
+          height 0.3s,
+          background-color 0.3s,
+          transform 0.1s;
+      }
+
+      #cursor.hover {
+        width: 50px;
+        height: 50px;
+        background: rgba(201, 169, 98, 0.1);
+        border-color: #c9a962;
+      }
+
+      /* Reveal Animation */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Nav Link */
+      .nav-link {
+        position: relative;
+        color: #d4d4d4;
+        transition: color 0.3s ease;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: linear-gradient(to right, #c9a962, #9a3b3b);
+        transition: width 0.4s ease;
+      }
+
+      .nav-link:hover {
+        color: #f5f5f4;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      /* Menu Overlay */
+      #menu-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 5, 5, 0.95);
+        backdrop-filter: blur(20px);
+        z-index: 100;
+        transform: translateY(-100%);
+        transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      #menu-overlay.open {
+        transform: translateY(0);
+      }
+
+      .menu-link {
+        font-size: clamp(2rem, 5vw, 4rem);
+        color: #d4d4d4;
+        transition: all 0.3s ease;
+      }
+
+      .menu-link:hover {
+        color: #c9a962;
+        transform: translateX(20px);
+      }
+
+      /* Policy Content Styling */
+      .policy-content h2 {
+        font-family: "Playfair Display", serif;
+        color: #c9a962;
+        font-size: 1.5rem;
+        margin-top: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .policy-content p {
+        color: #a3a3a3;
+        line-height: 1.8;
+        margin-bottom: 1rem;
+        font-weight: 300;
+      }
+
+      .policy-content ul,
+      .policy-content ol {
+        padding-left: 1.5rem;
+        margin-bottom: 1rem;
+        color: #a3a3a3;
+      }
+
+      .policy-content ul {
+        list-style-type: disc;
+      }
+      .policy-content ol {
+        list-style-type: decimal;
+      }
+
+      .policy-content li {
+        margin-bottom: 0.5rem;
+        font-weight: 300;
+      }
+
+      .policy-content a {
+        color: #c9a962;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        transition: color 0.3s;
+      }
+
+      .policy-content a:hover {
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Noise Overlay -->
+    <div class="noise-overlay"></div>
+
+    <!-- Custom Cursor -->
+    <div id="cursor"></div>
+
+    <!-- Navigation -->
+    <nav
+      class="fixed top-0 left-0 right-0 z-50 px-6 py-6 md:px-12 bg-primary/80 backdrop-blur-md border-b border-white/5"
+    >
+      <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <a
+          href="index1.html"
+          class="font-serif text-xl md:text-2xl tracking-[0.15em] text-gold"
+          >JB EXQUISITE</a
+        >
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex items-center gap-8">
+          <a
+            href="index1.html"
+            class="nav-link text-xs uppercase tracking-[0.2em] font-light"
+            >Home</a
+          >
+          <a
+            href="zzz.html"
+            class="nav-link text-xs uppercase tracking-[0.2em] font-light"
+            >Contact</a
+          >
+        </div>
+
+        <!-- Menu Button -->
+        <button
+          id="menu-btn"
+          class="flex flex-col gap-1.5 cursor-pointer z-[101]"
+        >
+          <span
+            class="w-6 h-px bg-cream transition-all duration-300"
+            id="menu-line-1"
+          ></span>
+          <span
+            class="w-6 h-px bg-cream transition-all duration-300"
+            id="menu-line-2"
+          ></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menu Overlay -->
+    <div id="menu-overlay">
+      <div class="h-full flex flex-col justify-center px-6 md:px-12">
+        <div class="max-w-7xl mx-auto w-full">
+          <div class="space-y-6">
+            <a href="index1.html" class="menu-link font-serif block">Home</a>
+
+            <a href="zzz.html" class="menu-link font-serif block">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 px-6 md:px-12">
+      <div class="max-w-4xl mx-auto text-center">
+        <span
+          class="text-gold text-xs uppercase tracking-[0.3em] font-light reveal"
+          >Legal Agreement</span
+        >
+        <h1
+          class="font-serif text-4xl md:text-6xl text-white mt-4 reveal"
+          style="transition-delay: 0.1s"
+        >
+          Terms of Service
+        </h1>
+        <p
+          class="text-neutral-500 font-light mt-4 reveal"
+          style="transition-delay: 0.2s"
+        >
+          Last Updated: January 15, 2024
+        </p>
+      </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="pb-24 px-6 md:px-12">
+      <div class="max-w-3xl mx-auto border-t border-white/10 pt-12">
+        <div class="policy-content reveal">
+          <h2>1. Agreement to Terms</h2>
+          <p>
+            By accessing or using the JB EXQUISITE website ("Site") and
+            services, you agree to be bound by these Terms of Service ("Terms").
+            If you disagree with any part of these terms, you may not access the
+            Site.
+          </p>
+          <p>
+            These Terms apply to all visitors, users, and others who access or
+            use the Site. By accessing or using the Site, you agree to be bound
+            by these Terms. If you are using the Site on behalf of an
+            organization, you are binding that organization to these Terms.
+          </p>
+
+          <h2>2. Products and Services</h2>
+          <p>
+            JB EXQUISITE offers luxury fragrances and related products. We
+            reserve the right to:
+          </p>
+          <ul>
+            <li>
+              Limit the quantity of items purchased per person or per order.
+            </li>
+            <li>Discontinue any product at any time without notice.</li>
+            <li>Refuse service to anyone for any reason at any time.</li>
+          </ul>
+          <p>
+            We have made every effort to display as accurately as possible the
+            colors and images of our products. We cannot guarantee that your
+            computer monitor's display of any color will be accurate.
+          </p>
+
+          <h2>3. Pricing and Payment</h2>
+          <p>
+            Prices for our products are subject to change without notice. We
+            reserve the right at any time to modify or discontinue the Service
+            (or any part or content thereof) without notice at any time.
+          </p>
+          <p>
+            You agree to provide current, complete, and accurate purchase and
+            account information for all purchases made at our store. You agree
+            to promptly update your account and other information so that we can
+            complete your transactions and contact you as needed.
+          </p>
+
+          <h2>4. Shipping and Delivery</h2>
+          <p>
+            JB EXQUISITE ships luxury products with care and precision. Please
+            refer to our shipping policy for specific details regarding shipping
+            times and costs. Risk of loss and title for items purchased pass to
+            you upon delivery to the carrier.
+          </p>
+
+          <h2>5. Returns and Refunds</h2>
+          <p>
+            Our Return Policy is a separate document that governs the return of
+            products purchased from this Site. In general:
+          </p>
+          <ul>
+            <li>
+              Unopened products may be returned within 30 days of purchase.
+            </li>
+            <li>
+              Opened products are generally non-returnable due to hygiene
+              standards.
+            </li>
+            <li>
+              Refunds will be processed to the original method of payment.
+            </li>
+          </ul>
+
+          <h2>6. Intellectual Property</h2>
+          <p>
+            The Service and its original content, features, and functionality
+            are and will remain the exclusive property of JB EXQUISITE and its
+            licensors. The Service is protected by copyright, trademark, and
+            other laws of both the United States and foreign countries.
+          </p>
+          <p>
+            Our trademarks and trade dress may not be used in connection with
+            any product or service without the prior written consent of JB
+            EXQUISITE.
+          </p>
+
+          <h2>7. User Conduct</h2>
+          <p>You agree not to:</p>
+          <ul>
+            <li>Use the Site for any unlawful purpose.</li>
+            <li>
+              Attempt to gain unauthorized access to any portion of the Site.
+            </li>
+            <li>Interfere with the proper working of the Site.</li>
+            <li>
+              Use any robot, spider, or other automatic device to access the
+              Site.
+            </li>
+            <li>
+              Introduce any viruses, Trojan horses, worms, or other harmful
+              material.
+            </li>
+          </ul>
+
+          <h2>8. Disclaimer of Warranties</h2>
+          <p>
+            The Service is provided on an "AS IS" and "AS AVAILABLE" basis. The
+            Service is provided without warranties of any kind, whether express
+            or implied, including, but not limited to, implied warranties of
+            merchantability, fitness for a particular purpose, non-infringement,
+            or course of performance.
+          </p>
+
+          <h2>9. Limitation of Liability</h2>
+          <p>
+            In no event shall JB EXQUISITE, nor its directors, employees,
+            partners, agents, suppliers, or affiliates, be liable for any
+            indirect, incidental, special, consequential, or punitive damages,
+            including without limitation, loss of profits, data, use, goodwill,
+            or other intangible losses, resulting from your access to or use of
+            or inability to access or use the Service.
+          </p>
+
+          <h2>10. Governing Law</h2>
+          <p>
+            These Terms shall be governed and construed in accordance with the
+            laws of France, without regard to its conflict of law provisions.
+            Our failure to enforce any right or provision of these Terms will
+            not be considered a waiver of those rights.
+          </p>
+
+          <h2>11. Changes to Terms</h2>
+          <p>
+            We reserve the right, at our sole discretion, to modify or replace
+            these Terms at any time. If a revision is material, we will try to
+            provide at least 30 days' notice prior to any new terms taking
+            effect. What constitutes a material change will be determined at our
+            sole discretion.
+          </p>
+
+          <h2>12. Contact Us</h2>
+          <p>If you have any questions about these Terms, please contact us:</p>
+          <p>
+            <strong>JB EXQUISITE</strong><br />
+            Lakowe schoolgate bus/stop<br />
+            Ibeju-lekki,Lagos State Email:
+            <a href="mailto:jerrynogochukwu@gmail.com"
+              >jerrynogochukwu@gmail.com</a
+            ><br />
+            Phone: +234 09161565309
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 px-6 md:px-12 border-t border-white/5">
+      <div class="max-w-7xl mx-auto">
+        <div
+          class="flex flex-col md:flex-row justify-between items-center gap-6"
+        >
+          <a
+            href="index1.html"
+            class="font-serif text-xl tracking-[0.15em] text-gold"
+            >JB EXQUISITE</a
+          >
+          <div class="flex gap-8">
+            <a href="sss.html" class="text-gold text-xs"
+              >Terms of Service</a
+            >
+            <a
+              href="privacy.html"
+              class="text-neutral-500 hover:text-gold text-xs transition-colors"
+              >Privacy Policy</a
+            >
+          </div>
+          <p class="text-neutral-600 text-xs">
+            © 2024 JB EXQUISITE. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Custom Cursor
+      const cursor = document.getElementById("cursor");
+      let mouseX = 0,
+        mouseY = 0;
+      let cursorX = 0,
+        cursorY = 0;
+
+      document.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+
+      function animateCursor() {
+        cursorX += (mouseX - cursorX) * 0.1;
+        cursorY += (mouseY - cursorY) * 0.1;
+        cursor.style.left = cursorX - cursor.offsetWidth / 2 + "px";
+        cursor.style.top = cursorY - cursor.offsetHeight / 2 + "px";
+        requestAnimationFrame(animateCursor);
+      }
+      animateCursor();
+
+      // Cursor hover
+      const hoverElements = document.querySelectorAll("a, button");
+      hoverElements.forEach((el) => {
+        el.addEventListener("mouseenter", () => cursor.classList.add("hover"));
+        el.addEventListener("mouseleave", () =>
+          cursor.classList.remove("hover"),
+        );
+      });
+
+      // Menu Toggle
+      const menuBtn = document.getElementById("menu-btn");
+      const menuOverlay = document.getElementById("menu-overlay");
+      const menuLine1 = document.getElementById("menu-line-1");
+      const menuLine2 = document.getElementById("menu-line-2");
+      let menuOpen = false;
+
+      menuBtn.addEventListener("click", () => {
+        menuOpen = !menuOpen;
+        menuOverlay.classList.toggle("open");
+
+        if (menuOpen) {
+          menuLine1.style.transform = "rotate(45deg) translateY(4px)";
+          menuLine2.style.transform = "rotate(-45deg) translateY(-4px)";
+        } else {
+          menuLine1.style.transform = "none";
+          menuLine2.style.transform = "none";
+        }
+      });
+
+      // Reveal on Scroll
+      const revealElements = document.querySelectorAll(".reveal");
+
+      function checkReveal() {
+        revealElements.forEach((el) => {
+          const elementTop = el.getBoundingClientRect().top;
+          const windowHeight = window.innerHeight;
+
+          if (elementTop < windowHeight - 50) {
+            el.classList.add("active");
+          }
+        });
+      }
+
+      window.addEventListener("scroll", checkReveal);
+      window.addEventListener("load", checkReveal);
+    </script>
+  </body>
+</html>
